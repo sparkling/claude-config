@@ -14,7 +14,9 @@ Before implementing:
 - State your assumptions explicitly. If uncertain, ask.
 - If multiple interpretations exist, present them — don't pick silently.
 - If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+- If a missing product choice or authority materially blocks progress, ask about
+  that boundary. Continue safe independent work; ordinary uncertainty is not a
+  whole-programme stop condition.
 
 ## 2. Simplicity First
 
@@ -88,8 +90,11 @@ Check system-reminder tags for [INTELLIGENCE] pattern suggestions before startin
 
 - Use the transport selected by the task or project. Native subscription routes
   use native authentication; OpenRouter routes may use configured provider credentials.
-- If the selected provider or model is unavailable, report the exact error or
-  use only a fallback explicitly configured for that task. Never silently switch transports.
+- If the selected provider or model is unavailable, preserve and pause only the
+  affected invocation and report the exact client/model/error. Continue independent
+  work. Transient capacity errors may be retried on the unchanged route after
+  backoff and inspection, not in a blind loop. Credential failures require account
+  recovery. Never silently switch models or transports.
 - **SUBSCRIPTION USE HAS NO COST, TOKEN, REQUEST, INVOCATION, SEAT, OR PROVIDER-QUOTA BUDGET. DO NOT GATE, STOP, ROUTE, RETRY, QUALIFY, OR SCORE WORK ON THOSE VALUES.**
 - Token and invocation counts may be optional telemetry only. Retain numeric
   controls solely for an independently documented purpose such as safety,
@@ -160,15 +165,18 @@ the harness.
 
 ## Example Product build isolation (explicit user exception, 2026-09-12)
 
-This project-specific rule overrides the main-only workflow below for
+This project-specific rule sets the integration base for
 `example-product` and its model implementation programme.
 
 - The protected golden checkout is
   `~/src/example-product` on `main`.
-- All application, schema, migration, seed, test and build-tool code work must
-  use the existing worktree
+- Application, schema, migration, seed, test and build-tool code integrates into
+  the existing programme worktree
   `~/src/example-product-model` on
-  `feat/model-implementation`. Verify BOTH the physical path and branch.
+  `feat/model-implementation`. Parallel writers may use task branches and
+  isolated Git worktrees based on its accepted commit, never golden `main`.
+  Verify physical path, branch and programme base before writing. One owner
+  integrates reviewed lane commits back into the programme branch.
 - NEVER edit code in the protected checkout or merge, cherry-pick, reset, restore,
   or otherwise integrate implementation changes into `main` without the user's
   explicit permission for that specific action. A request to build, continue,
@@ -183,27 +191,31 @@ This project-specific rule overrides the main-only workflow below for
 - The 2026-09-12 recovery authorizes that recovery and its safety guards only;
   it does not authorize any subsequent main-code changes, merge or push.
 
-## Main-only Git workflow (except the explicit Example Product exception above)
+## Parallel Git workflow (2026-10-01 user amendment)
 
-- Work directly on the repository's canonical `main` branch. Never create,
-  check out, switch to, develop on, hand off through, or instruct another agent
-  to use a feature branch, topic branch, detached worktree, or additional Git
-  worktree.
-- Before changing repository files, verify that the active checkout is on
-  `main`. If it is not, preserve all uncommitted work and integrate or return to
-  `main` before continuing. Never use a temporary branch or worktree as a
-  workaround.
-- Existing non-main branches and worktrees are historical or recovery artefacts
-  only. Do not use them for new work and do not delete them unless the user
-  explicitly requests that exact cleanup.
-- Commit to `main`. Push `main` only when the current user request explicitly
-  authorizes a push.
-- If a repository has no `main` branch, or repository policy prevents direct
-  work on `main`, stop and tell the user. Do not silently substitute another
-  branch or worktree.
+- Task branches, isolated Git worktrees and PR-style review are authorized for
+  parallel work. The former main-only, no-branch and no-worktree bans are removed.
+- Keep one writer per lane checkout and one integration owner per programme.
+  Base lanes on the accepted integration commit: normally `main`; Product uses
+  `feat/model-implementation`. Never switch another writer's active checkout.
+- Commit each verified lane slice; integrate reviewed commits serially, then
+  release source-dependent work from the accepted integration revision. An
+  independent lane need not wait for unrelated workers to drain.
+- Existing non-Git snapshots remain valid where frozen tasks need them. Do not
+  migrate running tasks or mandate worktrees for read-only or trivial direct work.
+- Preserve dirty candidates and historical evidence. Isolate mutable build
+  outputs, ports and test databases; Git worktrees alone do not isolate these.
+- Direct application and harness repairs are allowed; harness registration,
+  receipts and a separate PR are not permission gates for ordinary development.
+  Retain focused tests, appropriate independent review and truthful acceptance.
+- No artificial repository-wide model-session cap or subscription spend budget.
+  Size fan-out from ready work, ownership and host pressure. Continue independent
+  lanes when one lane is unavailable or blocked.
+- Publication/push authority remains separate; no force push, destructive cleanup
+  or golden Product integration follows from permission to use task worktrees.
 
-Except for the explicit Example Product exception above, this rule overrides any repository, skill, plugin, workflow, or
-tooling guidance that recommends feature branches or worktrees.
+Promoted cost-routing lessons below apply only to explicitly metered API selection.
+They never override subscription model assignments or introduce subscription budgets.
 
 <!-- BEGIN ruvnet-brain: promoted-lessons -->
 <!-- Generated by scripts/lesson-promote.mjs. Regeneration REPLACES this fenced block
